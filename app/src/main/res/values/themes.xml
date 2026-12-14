@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acc_desc">JARVIS aapke kehne par screen par tap aur swipe karta hai.</string>
+    <style name="Theme.Jarvis" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#02060F</item>
+        <item name="android:statusBarColor">#02060F</item>
+        <item name="android:navigationBarColor">#02060F</item>
+    </style>
+</resources>
