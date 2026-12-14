@@ -1,0 +1,57 @@
+
+name: Build JARVIS Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build JARVIS APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Find Android Project
+        shell: bash
+        run: |
+          if [ -f "Jarvis/settings.gradle.kts" ]; then
+            echo "PROJECT_DIR=Jarvis" >> $GITHUB_ENV
+          elif [ -f "settings.gradle.kts" ]; then
+            echo "PROJECT_DIR=." >> $GITHUB_ENV
+          else
+            echo "ERROR: Gradle project not found!"
+            exit 1
+          fi
+
+      - name: Build Debug APK
+        run: gradle --no-daemon assembleDebug
+        working-directory: ${{ github.workspace }}/${{ env.PROJECT_DIR }}
+
+      - name: Upload JARVIS APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-Android-APK
+          path: |
+            Jarvis/app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
