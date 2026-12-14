@@ -61,7 +61,7 @@ class Gemini(private val key: String) {
             .put("generationConfig", JSONObject().put("thinkingConfig", JSONObject().put("thinkingBudget", 0)))
         if (tools) body.put("tools", JSONArray().put(JSONObject().put("function_declarations", FUNCS)))
 
-        val url = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent")
+        val url = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent")
         val c = url.openConnection() as HttpURLConnection
         c.requestMethod = "POST"
         c.connectTimeout = 15000
