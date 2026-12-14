@@ -250,7 +250,7 @@ class JarvisService : Service() {
             @Suppress("DEPRECATION")
             am?.requestAudioFocus(null, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
         } catch (_: Exception) {}
-        val hindi = text.any { it in '\\u0900'..'\\u097F' }
+        val hindi = text.any { it in '\u0900'..'\u097F' }
         val locale = if (hindi) Locale("hi", "IN") else Locale.US
         val languageResult = tts?.setLanguage(locale) ?: TextToSpeech.ERROR
         if (languageResult == TextToSpeech.LANG_MISSING_DATA || languageResult == TextToSpeech.LANG_NOT_SUPPORTED) {
